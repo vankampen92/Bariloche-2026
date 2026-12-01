@@ -1,0 +1,67 @@
+\subsection{A consumer on a single resource: Michaelis--Menten kinetics}
+\label{MMkin}
+
+Consider a population of consumers feeding on a single resource. In the simplest case, a consumer searches for resource items until it encounters and captures one. It then spends some time handling and digesting the item before becoming available to search again. Feeding can therefore be described by just two elementary processes:
+\begin{align}
+  \ce{A + R ->[$\alpha$] AR}, &\label{int_AR_HII}\\
+  \ce{AR ->[$\nu$] A}. &\label{death_AR_HII}
+\end{align}
+Here $A$ denotes a free, searching consumer, $R$ a resource item, and $AR$ a consumer handling a captured item. The parameter $\alpha$ controls encounters and attacks, while $\nu$ is the rate at which handling consumers return to the searching state. These reactions are the simplest representation of the consumption process \citep{real1977}. Notice that consumption removes a resource item, although we will initially keep resource abundance fixed through external replenishment.
+
+To isolate the feeding process from population dynamics, we make two assumptions. First, we impose \emph{chemostatic conditions}: the resource abundance is maintained at a constant value $n_R^0$, and the total number of consumers, $n_A^0=n_A+n_{AR}$, is fixed. The first condition requires resource replenishment to compensate for consumption; the second follows because consumers neither reproduce nor die in this model. We therefore follow only changes between the searching and handling stages. Second, when we later allow resource abundance to vary, we assume that these behavioral transitions equilibrate much faster than resource abundance changes. This \emph{separation of timescales} will permit us to use the stationary feeding rate as an approximately instantaneous functional response. Under strictly chemostatic conditions, the stationary distribution itself does not require this second assumption.
+
+We characterize the configuration of the consumer population by a single integer, $n_A$, the number of searching consumers; the number handling resources is then $n_A^0-n_A$. Suppose that up to $N$ resource items can occupy the area in which consumers move, and define the resource density $x_R^0=n_R^0/N$. If the system is well mixed, each resource item is approximately equally available, and the per-capita attack rate of a searching consumer is proportional to this density. We thus write
+\begin{equation}
+  \theta:=\alpha x_R^0=\alpha\frac{n_R^0}{N}.
+  \label{eq:theta_HII}
+\end{equation}
+This is a mass-action-type assumption for encounters, with the precise scaling is commonly incorporated into $\alpha$ \citep{mccallum2001should,vankampen2011}.
+
+\paragraph{Elementary events and the master equation.}
+We can now apply the one-dimensional continuous-time Markov-process formalism introduced earlier in the course. There are only two possible transitions: a searching consumer captures a resource item and enters the handling stage, $n_A\to n_A-1$; or a handling consumer finishes handling and becomes free again, $n_A\to n_A+1$. Their transition rates are
+\begin{align}
+  r_{n_A}&:=T[n_A-1\mid n_A]=\theta n_A,\label{eq:HII_death_rate}\\
+  g_{n_A}&:=T[n_A+1\mid n_A]=\nu(n_A^0-n_A).\label{eq:HII_birth_rate}
+\end{align}
+Here the labels $r$ and $g$ indicate downward and upward changes in the state variable $n_A$; they do \emph{not} represent demographic deaths and births. Notice also that $r_0=0$ and $g_{n_A^0}=0$: the process is confined to $0\leq n_A\leq n_A^0$.
+
+Writing $P_n(t):=\Pr\{n_A(t)=n\}$, the master equation follows immediately from the familiar gain--loss balance:
+\begin{equation}
+  \frac{dP_n(t)}{dt}
+  =r_{n+1}P_{n+1}(t)+g_{n-1}P_{n-1}(t)
+   -\bigl(r_n+g_n\bigr)P_n(t),
+  \qquad 0\leq n\leq n_A^0,
+  \label{eq:HII_master}
+\end{equation}
+where transitions outside the admissible state space are absent. In particular, at $n=0$ we have $dP_0/dt=r_1P_1-g_0P_0$. Thus, although the consumers merely alternate between two behavioral states, the number of searching consumers evolves as a one-step birth--death process.
+
+\paragraph{Stationary distribution and the functional response.}
+Since the total number of consumers remains constant, the number of searching consumers can only take values between $0$ and $n_A^0$. Moreover, provided that $\theta,\nu>0$, consumers can repeatedly switch between searching and handling, allowing the system to move between any two possible configurationsa\footnote{A Markov process in which every state can eventually be reached from every other state is called irreducible. Every finite, irreducible continuous-time Markov chain has a unique stationary probability distribution.}. Under these conditions, the probability distribution eventually approaches a unique stationary distribution, independently of the initial number of searching consumers. We can derive it using the stationary recurrence obtained earlier in the course:
+\begin{equation}
+  P_n^*=\frac{g_{n-1}}{r_n}P_{n-1}^*
+  =\frac{\nu(n_A^0-n+1)}{\theta n}P_{n-1}^*,
+  \qquad n=1,\ldots,n_A^0.
+  \label{eq:HII_stationary_recursion}
+\end{equation}
+Iterating this relation and imposing normalization gives
+\begin{equation}
+  P_n^*=\binom{n_A^0}{n}p^n(1-p)^{n_A^0-n},
+  \qquad
+  p=\frac{\nu}{\nu+\theta}
+   =\left(1+\frac{\alpha}{\nu}x_R^0\right)^{-1}.
+  \label{eq:binom}
+\end{equation}
+The number of searching consumers therefore follows a \emph{binomial distribution} at stationarity, with mean $\langle n_A\rangle=n_A^0p$. In this simple model, $p$ also has a direct interpretation: it is the stationary probability that any given consumer is searching rather than handling.
+
+Each searching consumer captures resources at rate $\theta$. The average total rate of resource consumption is therefore $\theta\langle n_A\rangle$, and dividing by the constant number of consumers gives the population-averaged per-capita feeding rate
+\begin{equation}
+  \langle f(x_R)\rangle
+   =\frac{\theta\langle n_A\rangle}{n_A^0}
+   =\frac{\alpha x_R}{1+(\alpha/\nu)x_R}
+   =\frac{\alpha x_R}{1+\alpha\tau x_R},
+  \qquad \tau:=\frac1\nu.
+  \label{eq:HII_bis}
+\end{equation}
+In the last expression, we have dropped the superscript $0$ on resource density. This indicates that the stationary feeding rate, derived at fixed resource density, can be used as a function of the resource density $x_R$, provided that changes in $x_R$ are sufficiently slow compared with the relaxation of searching and handling consumers. The parameter $\tau=1/\nu$ is the mean handling time, since the time spent handling an item is exponentially distributed with rate $\nu$.
+
+We have thus recovered the classical \emph{Holling type II functional response} from the stochastic dynamics of individual consumers. The saturation of consumption does not need to be postulated: it emerges because consumers cannot search while they are handling a resource item. Notice also how the result connects two ideas developed in this course: a simple table of elementary events determines a one-dimensional master equation, and its stationary distribution yields an ecologically meaningful average rate.

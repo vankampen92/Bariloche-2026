@@ -1,0 +1,51 @@
+In the most simple case, consumers can attack resource items and then spend some time handling and/or digesting them, until they are ready to attack and capture new resources again. Therefore, feeding dynamics can be simply described by the following two processes:
+\begin{eqnarray}
+\ch{$A$ + $R$ &->[ $\alpha$ ]& $AR$ }, \label{int_AR_HII}
+\label{int_AR_HII_Tau}\\
+\ch{$AR$  &->[ $\nu$  ]& $A$},  
+\label{death_AR_HII}
+\end{eqnarray}
+where individual consumers $A$ encounter resource items $R$ at a rate $\alpha$ creating a pair or ``compound'' denoted as $AR$, i.e., a handling predator, which ``relaxes back'' into a free consumer at rate $\nu$ once the resource item is fully handled and digested. This is the simplest way to describe the consumption process \citep{real1977}. 
+\smallskip
+
+In addition, in this derivation, we consider that resource density is kept constant, at the same resource level, $n_R^0$. Since no reaction leading to consumer depletion is assumed, the total number of consumers, $n_A^0 = n_A + n_{AR}$, is also kept constant. In analogy to chemical kinetics, these two conditions ---constant population for both prey and predators--- are referred to as \emph{chemostatic conditions} \citep{vankampen2011}. The consumers can then be in two behavioral stages, either searching for new resources or handling them, $A$ and $AR$, respectively. At any given time, since the total number of consumers is constant, we can characterize the configuration of the system only by the number of searching consumers, $n_A$, free, and ready to attack new resources. If we assume that we can pack at most $N$ resources in an given area where consumers \emph{move randomly around}, their effective attack rate will be damped by the actual density of resources (which will be denoted as $x_R:=\frac{n_R}{N}$ in that area). To conceptualize this assumption, consider each prey item as equally available to predators, implying the system is ``well mixed''. If we assume an approximately uniform spatial distribution of prey, then the likelihood of a predator capturing a prey item will be proportional to the prey's spatial density, denoted as $x_R$. This standard assumption is often referred to as true \emph{mass action}\citep{mccallum2001should,vankampen2011}.
+\smallskip
+
+In this context, we can dynamically model the feeding process by using a one-step stochastic Markov process in continuous time \citep{Black2012}.  This formalism allows to express the temporal evolution of the probability of finding $n_A$ free consumers at time $t$, $P(n_A,t)$ through a master equation, which can be solved for the steady state. In this case, at stationarity, $n_A$ will follow a binomial distribution with parameters $p = \left(1 + \frac{\alpha}{\nu} x_R^0\right)^{-1}$ and $n_A^0$ (see below for details), where $x_R^0$ is the density of resources. Accordingly, the average number of free consumers at stationarity will be given by $\langle n_A \rangle= p\,n_A^0$. The average rate of resource depletion caused by the total population of $n_A^0$ predators at stationarity will be given by $\theta\,\langle n_A \rangle = \theta p n_A^0$, where we defined $\theta:=\alpha\,x_R^0$. When this rate is expressed on a per capita basis, this is, as an average over the total population of predators, it gives rise to a {\em population-averaged} per capita feeding rate, the Holling Type II functional response: 
+\begin{equation}
+\langle f(x_R) \rangle = 
+\frac{\theta \langle n_A\rangle}{n_A^0} =
+\frac{\alpha x_R}{1 + \frac{\alpha}{\nu} x_R},
+\label{eq:HII_bis}
+\end{equation}
+where we have finally dropped the superscript 0 on resource densities. This emphasizes that, while $x^0_R$ was a parameter throughout our derivation, in Eq.~(\ref{eq:HII_bis}), it can be considered a true variable. We will also take this prescription to write the final expressions of the functional responses in all the derivations that follow. 
+\smallskip
+
+Notice that the classic expression by Holling includes the handling time, $\tau$, which is the average time it takes for an individual consumer to handle and digest a resource item. In our framework, the handling time is $1/\nu$, the average relaxation time associated with the first-order kinetics represented by reaction~(\ref{death_AR_HII}).   
+\smallskip
+
+\subsubsection*{Steady-state distributions of behavioral types (Holling Type II)\smallskip}
+\label{cha:box1}
+\noindent Holling Type II feeding dynamics can be simply described by two discrete events: (1) the attack of resources, this is, an event that decreases the number of searching predators by one, and (2) the handling process, an event by which a handling predator relax back into the searching stage, and, as a consequence, the number of searching predators increases by one. This type of stochastic processes are known as birth-death or one-step stochastic processes. The master equation for one-step one-dimensional stochastic processes can be written as \citep{vankampen2011}:
+\begin{equation*}
+	\frac{d P_n(t)}{d t} = r_{n+1}\,P_{n+1}(t) + g_{n-1}\,P_{n-1}(t) -(r_n + g_n)\,P_n(t),
+\end{equation*}
+where $n$ is a non-negative integer number in population contexts, and $P_n(t)$ is the probability for the system to have $n$ individuals at time $t$. Notice that $r_0 = 0$, since the population cannot decrease from zero. In this situation, the last equation is valid only as long as $n>0$, and a particular equation determines $P_0(t)$:  
+\begin{equation*}
+\frac{dP_0(t)}{dt} = r_{1}\,P_1(t) - g_0\,P_0(t).
+\end{equation*}
+
+The process defined by the processes in Eqs.~(\ref{int_AR_HII})--(\ref{death_AR_HII}) is determined by the following transition probability rates:
+\begin{align*}
+&r_{n_A}:=T[n_A-1 | n_A]= \theta \,n_A,\\
+&g_{n_A}:=T[n_A+1 | n_A ]= \nu (n_A^0 - n_A),
+\end{align*}
+where $\theta$ is the effective per capita attack rate of a free consumer at a given level of resource density, i.e., here a constant parameter defined by $\theta:=\alpha\,\frac{n_R^0}{N}$, and $n_A^0$ is the overall number of predators (constant as well). These rates control the temporal evolution of the probability of finding $n_A$ free consumers at time $t$, $P(n_A,t)$.
+
+As $t \rightarrow \infty$, the distribution $P(n_A,t)$ may tend to a stationarity. Let $P(n_A)$ be this stationary distribution. We show in the Supplementary Information that
+\begin{equation}
+    P(n_A) = \binom{n_A^0}{n_A}\,p^{n_A}(1-p)^{n_A^0-n_A} \quad\text{with}\quad
+    p = \frac{1}{1 + \frac{\alpha}{\nu} \frac{n_R^0}{N}}.\tag{B1}
+    \label{eq:binom}
+\end{equation}
+Therefore, we obtain that the stochastic variable $n_A$ follows the binomial distribution at stationarity for Holling Type II feeding dynamics.

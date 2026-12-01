@@ -23,9 +23,9 @@ $N(n,t)/M$ converge to probabilities $P(n,t)=\Pb\{X(t)=n\}$.
 Taking the limit $dt\to0$ gives the \emph{forward master equation}
 \begin{align}
  \frac{dP(n,t)}{dt}&=\lambda P(n-1,t)-\lambda P(n,t),&&n\geq1,
- \label{ME_Final_Poisson_n}\\
+ \label{MEeq_Poisson_n}\\
  \frac{dP(0,t)}{dt}&=-\lambda P(0,t),&&n=0.
- \label{ME_Final_Poisson}
+ \label{MEeq_Poisson_0}
 \end{align}
 These are coupled ordinary differential equations, one for each possible
 number of arrivals. Their initial conditions are $P(0,0)=1$ and
@@ -48,7 +48,7 @@ Multiplication by the integrating factor $e^{\lambda t}$ yields
 Repeating the procedure (or proving it by induction) gives
 \begin{equation}
  \boxed{P(n,t)=\frac{(\lambda t)^n}{n!}e^{-\lambda t},\qquad n\geq0.}
- \label{Eq_Poisson_Final}
+ \label{Eq_Poisson_Final_2}
 \end{equation}
 Thus, $X(t)$ has a Poisson \emph{distribution} with parameter $\lambda t$.
 In particular,
@@ -65,7 +65,7 @@ Section~\ref{sec:basic_pgf}, define
 \begin{equation}
  G(z,t)=\sum_{n=0}^{\infty}P(n,t)z^n.
 \end{equation}
-Multiply each equation of the system given in Eqs (\ref{ME_Final_Poisson_n})-(\ref{ME_Final_Poisson}) by its corresponding factor $z^n$ and sum over all $n\geq0$:
+Multiply each equation of the system given in Eqs (\ref{MEeq_Poisson_n})-(\ref{MEeq_Poisson_0}) by its corresponding factor $z^n$ and sum over all $n\geq0$:
 \begin{equation}
  \frac{\partial G(z,t)}{\partial t}=\lambda(z-1)G(z,t).
  \label{GenFunc_Poisson}

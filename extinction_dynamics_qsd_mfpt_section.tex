@@ -184,7 +184,7 @@ $f_{\tau_0}(t)=dP(0,t)/dt$. Consequently, if extinction occurs almost
 surely and the mean is finite, we can write
 \begin{equation}
  \langle \tau_0\rangle
- =\int_0^\infty t\,\frac{dP(0,t)}{dt}\,dt.
+ = - \int_0^\infty t\,\frac{dP(0,t)}{dt}\,dt.
  \label{eq:ext-mean-cdf-density}
 \end{equation}
 Integrating by parts over a finite interval $[0,T]$ gives
@@ -233,7 +233,7 @@ If the initial population size is drawn from a quasi-stationary
 distribution $\pi$, then $P_c(1,t)=\pi_1$ for every $t\geq0$.
 Since $S(0)=1$, integration yields
 \begin{equation}
- 1-P(0,t)=S(t)=\exp(-r_1\pi_1t).
+ S(t)=\exp(-r_1\pi_1t).
  \label{eq:ext-qsd-survival}
 \end{equation}
 Substitution into Eq.~\eqref{eq:ext-survival-integral} gives
