@@ -132,7 +132,7 @@ where the constant factor $P_s(0)$ can be determined from the normalization cond
 
 \subsubsection{The Immigration-Death Process: Stochastic Dynamics}
 \label{Immigration-Death-Process}
-Suppose you have an island with a certain number of individuals, $n$. The probability a new individual arriving to the island in time $dt$ is given by $\Pb[n \rightarrow n+1] = \lambda\ dt$. The probability that a particular individual dies during $dt$ is $\mu\,dt+o(dt)$. If you have $n$ individuals, the probability of observing a population decrease in one individual (though the death of any of the $n$ possible candidates $n$) will dependent on the current number of individuals and is given by $\Pb[n \rightarrow n -1] = \mu\ n\ dt$. By accounting, we have the following differential equations for the probability distribution describing $n$:
+Suppose you have an island with a certain number of individuals, $n$. The probability a new individual arriving to the island in time $dt$ is given by $\Pb[n \rightarrow n+1] = \lambda\ dt$. The probability that a particular individual dies during $dt$ is $\mu\,dt +o(dt)$. If you have $n$ individuals, the probability of observing a population decrease in one individual (though the death of any of the $n$ possible candidates $n$) will depend on the current number of individuals and is given by $\Pb[n \rightarrow n -1] = \mu\ n\ dt + o(dt)$. By accounting, we have the following differential equations for the probability distribution describing $n$:
 %\vicente{In the following text, I took the liberty of adding command "limits" to command "sum" to make it prettier (see ..."it must satisfy..."}
 \begin{align}
 	\frac{dP(n,t)}{dt}	&= \lambda P(n-1, t) - \lambda P(n, t) - \mu n P(n, t) + \mu (n + 1) P(n+1, t) \\
@@ -166,6 +166,21 @@ Thus the expected value of the stochastic variable is the same as the one obtain
 \label{exercises_1d_master}
 The following exercises progressively connect the elementary transition rates to the master equation, generating functions, and stationary distributions. Unless stated otherwise, take $P(n,t)=0$ for $n<0$.
 \begin{enumerate}
+\item \textbf{Finite probabilities and probability rates.} Eqs (\ref{eq:pb}) are more accurate the smaller the time interval, $dt$, is. This can be expressed re-writing them more carefully in this form (see also Eqs (\ref{eq:pbdt_1})-(\ref{eq:pbdt_2})): 
+\begin{align}
+ \Pb\{X(t+dt)=n+1\mid X(t)=n\}&=g_n\,dt+o(dt),\\
+ \Pb\{X(t+dt)=n-1\mid X(t)=n\}&=r_n\,dt+o(dt),
+\end{align}
+The function $o(dt)$ is such that $o(dt) \rightarrow 0$ when $dt \rightarrow 0$, but why should this function appear here? If you take a population of $n$ individuals at some initial time, where only death can happen at a rate $\delta$, which affects independently each of them (a density-independent per capita death rate), convince yourself that
+$r_n = \delta\,n$, that is: 
+\begin{equation}
+    \Pb\{X(t+dt)=n-1\mid X(t)=n\}=\delta\,n\,dt + o(dt),
+\end{equation}
+Hint: Explicitly construct the function $o(dt)$ for $n=5$. Use that, for each of the individuals in this the population, the probability of dying within a finite interval $dt$ can be expressed through the exponential distribution: 
+\begin{equation}
+    \Pb\{T < dt\}=1 - e^{\delta\,dt}
+\end{equation}
+where $T$ is a random variable representing the time to death for each of the individuals.  
 \item \textbf{Gain, loss, and the boundary state.} For a birth--death process with rates $g_n$ and $r_n$ ($r_0=0$), derive the master equation for $n\geq 1$ and the separate equation for $n=0$. Verify that $\sum_{n\geq0}P(n,t)$ remains constant. Why must the boundary equation be treated separately?
 
 \item \textbf{A finite-capacity immigration--death model.} Consider $n\in\{0,1,\ldots,K\}$, with $g_n=\lambda$ for $n<K$, $g_K=0$, and $r_n=\mu n$. Write the stationary recurrence and obtain $P_s(n)$ up to its normalization constant. What familiar distribution appears when $K\to\infty$? \emph{Hint:} Compare with the Poisson distribution.
