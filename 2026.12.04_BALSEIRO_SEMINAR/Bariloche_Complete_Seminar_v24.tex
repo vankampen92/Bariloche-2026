@@ -1,0 +1,1109 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% Hamilton Institute invited seminar: version 10 (island follow-up).
+% Clean, blue-and-white style, no external Overleaf theme files.
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,graphicx}
+\usepackage{multimedia}
+% RichMedia MP4/H.264 playback: tested at PDF-object level, viewer-dependent.
+\input{embed_video.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{deepblue}{RGB}{20,58,96}
+\setbeamercolor{structure}{fg=deepblue}
+\setbeamercolor{block title}{bg=deepblue,fg=white}
+\setbeamercolor{block body}{bg=blue!4}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\title[From patterns to processes]{From patterns to processes: stochastic dynamics and the emergence of ecological complexity}
+\subtitle{}
+\author{David Alonso}
+\institute{Centre d'Estudis Avan\c{c}ats de Blanes (CEAB--CSIC) \\ \vspace{2cm} Instituto  Balseiro \\ Bariloche, Argentina}
+\date{\today}
+\newcommand{\source}{}
+\begin{document}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% Two general introductory frames, reconstructed as editable LaTeX.
+% Source slides: pg_0005.pdf (after Kirk Fitzhugh) and pg_0003.pdf (First Principle).
+\begin{frame}{Two realms of scientific explanation}
+\begin{center}
+\includegraphics[width=.94\textwidth,height=.77\textheight,keepaspectratio]{intro_figures/fitzhugh_two_realms.png}
+\end{center}
+\vfill
+{\scriptsize Original diagram adapted from Kirk Fitzhugh, \emph{The Philosophy of Biological Systematics}.}
+\end{frame}
+% -------------------------------------------------------------
+% Introductory animation: seven overlays, one physical slide.
+% All six challenge labels are editable LaTeX text; illustrations
+% are cropped from David Alonso's 2017 lectures (pg_0044--49).
+\section{Introduction}
+\begin{frame}[t]{Challenges of complex ecological systems}
+\vspace{.15em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\vspace{.9em}
+\begin{enumerate}
+\small\setlength{\itemsep}{.65em}
+\item {\alt<2>{\color{red}\bfseries}{\color{black}}The curse of\\high dimensionality}
+\item {\alt<3>{\color{red}\bfseries}{\color{black}}Indirect interactions}
+\item {\alt<4>{\color{red}\bfseries}{\color{black}}Intrinsic stochasticity\\and environmental forcing}
+\item {\alt<5>{\color{red}\bfseries}{\color{black}}Self-organized\\dissipative structures}
+\item {\alt<6>{\color{red}\bfseries}{\color{black}}Individual variability,\\phenotypic plasticity,\\and evolutionary adaptation}
+\item {\alt<7>{\color{red}\bfseries}{\color{black}}Nonlinearity, regime\\shifts, and chaos}
+\end{enumerate}
+\end{column}
+\begin{column}{.49\textwidth}
+\vspace{.1em}
+\only<1>{%
+\centering
+\includegraphics[width=\linewidth,height=.56\textheight,keepaspectratio]{intro_figures/levin_emergence.png}\par
+\vspace{.15em}
+{\large\bfseries\textcolor{deepblue}{Emergence}}\par
+{\small Collective behaviour arises from local interactions,\par with feedbacks across scales.}\par
+\vspace{.4em}
+{\tiny Adapted from Levin (1998), ``Ecosystems and the biosphere as complex adaptive systems'' (Wikimedia Commons, curid=33076290).}
+}
+\only<2>{\centering\includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{intro_figures/challenge_1.png}\par\vspace{.25em}\scriptsize Cohen (1990): Trelease Woods food web.}
+\only<3>{\centering\includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio]{intro_figures/challenge_2.png}\par\vspace{.35em}\scriptsize Perfecto \& Vandermeer (2015); Alonso \& Pascual (2006).}
+\only<4>{\centering\includegraphics[width=\linewidth,height=.68\textheight,keepaspectratio]{intro_figures/challenge_3.png}\par\vspace{.35em}\scriptsize Alonso, McKane \& Pascual (2007).}
+\only<5>{%
+\centering
+\embedvideo{\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{intro_figures/rosenzweig_movie_poster_white.png}}{intro_figures/rosenzweig_macarthur_whitebg.mp4}\par
+\vspace{.15em}
+{\scriptsize Stochastic reaction--diffusion consumer--resource model\par
+\textcolor{deepblue}{\textbf{Click image to play (Okular).}}}
+}
+\only<6>{%
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{intro_figures/daphnia_bayreuth.jpg}\par
+\vspace{.25em}
+{\scriptsize\textbf{Predator-induced phenotypic plasticity:} ordinary morphology (left) and enlarged defensive crest (right) in \emph{Daphnia longicephala}.}\par
+{\tiny Comparative micrographs: Laforsch laboratory, University of Bayreuth.}
+}
+\only<7>{%
+\centering
+\includegraphics[width=\linewidth,height=.59\textheight,keepaspectratio]{intro_figures/northern_cod_DFO2025_original_annotated.png}\par
+\vspace{.2em}
+{\tiny \textcolor{red!75!black}{\textbf{1992}}: fishery moratorium; \textcolor{red!75!black}{\textbf{2003}}: renewed inshore closure.}\par
+{\tiny Source: Fisheries and Oceans Canada (2025), Science Advisory Report 2025/043, Fig.~1B (annotated).}
+}
+\end{column}
+\end{columns}
+\end{frame}
+% -------------------------------------------------------------
+\begin{frame}{A guiding hypothesis: simple rules, complex outcomes}
+\vspace{.65em}
+\begin{center}
+{\Huge\bfseries\color{deepblue}First Principle}
+\end{center}
+\vspace{.55em}
+\begin{block}{}
+ {\Large
+ A parsimonious set of \alert{stochastic ecological and demographic processes} can account for key patterns of community organization across spatial and temporal scales.}
+ % The complex cause-and-effect relationships that shape the dynamics and spatial organization of biological systems can be expressed through \alert{relatively simple mathematical dynamical equations
+\end{block}
+\vspace{.6em}
+\begin{center}
+{\large\bfseries Identifying this minimal set of processes should improve both\\ our understanding \emph{and} our capacity to predict.}
+\end{center}
+\vfill
+{\scriptsize A working hypothesis, not a claim that every biological detail may not be important.}
+\end{frame}
+
+
+% =============================================
+% CONTRIBUTION 1: Neutral theory
+\section{Neutral theory}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepblue] (current page.north west) rectangle ([yshift=-0.105\paperheight]current page.north east);
+\fill[deepblue!8] ([yshift=.13\paperheight]current page.south west) rectangle (current page.south east);
+\end{tikzpicture}
+\vspace{.05\textheight}
+{\color{deepblue}\Large\bfseries CONTRIBUTION 01}\par
+\vspace{.65cm}
+{\fontsize{29}{37}\selectfont\bfseries\color{deepblue} How can randomness\\create biodiversity?}\par
+\vspace{.72cm}
+{\large\color{black!65} Neutral theory  \textbullet{}  Alonso, Etienne \& McKane (2006)}
+\end{frame}
+
+\renewcommand{\source}{\vfill{\tiny Alonso, Etienne \& McKane (2006), \emph{Trends Ecol. Evol.} 21:451--457.}}
+
+
+\begin{frame}{1. The challenge: explaining biodiversity from simple rules}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.53\textwidth}
+\begin{itemize}\setlength\itemsep{1em}
+\item Communities contain many species with strikingly unequal abundances.
+\item Can \alert{birth, death, speciation and dispersal} generate these regularities?
+\item Hubbell's neutral theory assumes \textbf{ecological equivalence} at the individual level.
+\end{itemize}
+\end{column}
+\begin{column}{.45\textwidth}
+\begin{block}{Central question}
+How much ecological complexity can emerge from a minimal set of stochastic mechanisms?
+\end{block}
+\vspace{.13cm}
+\begin{center}
+\begin{minipage}[c]{.43\linewidth}
+\centering
+\begin{tikzpicture}[scale=.61]
+\foreach \x/\y/\c in {0/0/blue,1/0/green,2/0/blue,3/0/red,0/1/blue,1/1/blue,2/1/green,3/1/blue,0/2/green,1/2/blue,2/2/blue,3/2/blue}{\fill[\c!70] (\x*.65,\y*.65) circle (.20);}
+\end{tikzpicture}\par
+\vspace{.13cm}
+{\scriptsize\color{deepblue} Schematic}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+\centering
+\includegraphics[width=\linewidth]{intro_figures/plankton_community.pdf}
+\vspace{.13cm}
+{\scriptsize\color{deepblue} Plankton diversity}
+\end{minipage}
+\vspace{.16cm}
+
+{\footnotesize Individuals $\longrightarrow$ community}
+\end{center}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{2. Microscopic dynamics: a Markov jump process}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\begin{block}{Individual-level mechanisms}
+\begin{itemize}
+\item Death creates a vacant site; recruitment immediately replaces it (zero sum).
+\item Recruits originate locally or immigrate from the metacommunity.
+\item Speciation maintains diversity at the regional scale.
+\end{itemize}
+\end{block}
+\[\boxed{n\xrightarrow{\;T_n^+\;}n+1,\qquad n\xrightarrow{\;T_n^-\;}n-1}\]
+\end{column}
+\begin{column}{.42\textwidth}
+\centering
+{\scriptsize\bfseries\color{deepblue}Individual events in a local community}\par
+\vspace{.09cm}
+\begin{tikzpicture}[x=.66cm,y=.54cm]
+  % A fixed bounding box prevents any movement between overlays.
+  \path[use as bounding box] (-.45,-.46) rectangle (3.55,2.50);
+  % Community as in the earlier colored-circle schematic.
+  % The red individual at (3,0) dies; a vacancy is then filled
+  % either from a blue local parent or by a new immigrant lineage.
+  \foreach \x/\y/\c in {0/0/blue,1/0/green,2/0/blue,
+    0/1/blue,1/1/blue,2/1/green,3/1/blue,
+    0/2/green,1/2/blue,2/2/blue,3/2/blue}{
+      \fill[\c!70] (\x,\y) circle (.23);
+  }
+  \only<1>{\fill[red!70] (3,0) circle (.23);}
+  \only<2>{\draw[red!75!black,very thick,dashed] (3,0) circle (.26);
+    \node[font=\scriptsize,text=red!75!black,anchor=west] at (3.32,0) {};}
+  \only<3>{\fill[blue!70] (3,0) circle (.23);
+    \draw[-{Stealth[length=2.2mm]},very thick,blue!70!black] (2.12,-.32)--(2.86,-.32);}
+  \only<4>{\fill[violet!80] (3,0) circle (.23);
+    \draw[violet!85!black,very thick] (3,0) circle (.28);}
+\end{tikzpicture}\par
+\vspace{-.08cm}
+\begin{minipage}[c][.45cm][c]{\linewidth}
+\centering\scriptsize
+\only<1>{\textcolor{deepblue}{1. Initial community}}%
+\only<2>{\textcolor{red!75!black}{2. Death creates a vacant site}}%
+\only<3>{\textcolor{blue!70!black}{3. Local recruitment: offspring of a neighbour}}%
+\only<4>{\textcolor{violet!85!black}{4. Alternative: immigrant or novel species}}%
+\end{minipage}
+\vspace{.10cm}
+\begin{block}{One-species master equation}
+\small
+\begin{align*}
+\frac{dP_n}{dt}={}&T_{n-1}^{+}P_{n-1}\\
+&+T_{n+1}^{-}P_{n+1}\\
+&-(T_n^++T_n^-)P_n.
+\end{align*}
+\end{block}
+\vspace{-.14cm}\raggedright\scriptsize $P_n(t)$: probability of abundance $n$ at time $t$.\\[.1em]
+\emph{Transition rates encode the ecological assumptions.}\\[-.1em]
+{\tiny Alonso \& McKane (2004); Etienne \& Alonso (2005).}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+% Two-column reveal: retain macroscopic predictions at left throughout.
+% First reveal: empirical SAD at right; second reveal: sampling-based inference.
+\begin{frame}{3. From stochastic dynamics to measurable patterns}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.51\textwidth}
+\begin{block}{Macroscopic predictions}
+\begin{itemize}\setlength\itemsep{.5em}
+\item Stationary species abundance distributions.
+\item Species--area relationships and turnover.
+\item Dispersal-limited local community composition.
+\end{itemize}
+\end{block}
+\[\text{events}\ \longrightarrow\ P_{\mathrm{st}}(n)\ \longrightarrow\ \text{data}\]
+\end{column}
+\begin{column}{.47\textwidth}
+\only<1>{%
+\begin{center}
+\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{neutral_SAD_AlonsoFig2.pdf}
+\end{center}
+}
+\only<2>{%
+\begin{center}
+\includegraphics[width=.72\linewidth,height=.33\textheight,keepaspectratio]{neutral_SAD_AlonsoFig2.pdf}
+\end{center}
+\vspace{-.7em}
+\begin{block}{Sampling is part of the theory}
+\scriptsize A sample $D=(n_1,\ldots,n_S)$ has a probability under the model:
+\[\mathcal L(\theta,I\mid D)=P(D\mid\theta,I,J).\]
+\scriptsize $\theta$: biodiversity number; $I$: dispersal number; $J$: sample size.
+\end{block}
+\vspace{-.5em}
+{\scriptsize\color{deepblue}\bfseries Sampling allows likelihood-based inference, not just curve fitting.}
+}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{4. A crucial warning: patterns do not identify processes}
+\begin{center}
+\begin{tikzpicture}[node distance=1.5cm,>=Latex]
+\node[draw,rounded corners,fill=blue!7,minimum width=3.4cm,minimum height=1.1cm,align=center] (a) {Neutral drift\\and dispersal};
+\node[draw,rounded corners,fill=orange!12,minimum width=3.4cm,minimum height=1.1cm,align=center,below=1.25cm of a] (b) {Non-neutral mechanisms\\and trade-offs};
+\node[draw,rounded corners,fill=green!10,minimum width=4cm,minimum height=1.35cm,align=center,right=3.2cm of a,yshift=-1.15cm] (c) {Similar macroscopic\\abundance patterns};
+\draw[->,thick] (a.east) -- (c.north west);
+\draw[->,thick] (b.east) -- (c.south west);
+\end{tikzpicture}
+\end{center}
+\begin{block}{Inference is not unique}
+Neutral-looking patterns may emerge even when ecological equivalence is violated. \textbf{Rejecting neutrality does not, by itself, establish a particular niche mechanism.}
+\end{block}
+\source
+\end{frame}
+
+\begin{frame}{5. What survives neutrality? A modelling programme}
+\begin{enumerate}\setlength\itemsep{.75em}
+\item \textbf{Mechanisms first:} formulate explicit, individual-based stochastic dynamics.
+\item \textbf{Space and dispersal matter:} connect local communities to regional species pools.
+\item \textbf{Observation matters:} derive sampling distributions to confront theory with data.
+\item \textbf{Build beyond neutrality:} add species differences and environmental stochasticity while retaining a tractable baseline.
+\end{enumerate}
+\vspace{.5em}
+\begin{block}{Take-home message}
+The lasting value of neutral theory is a \alert{process $\rightarrow$ pattern $\rightarrow$ inference} framework, not a claim that species are truly identical.
+\end{block}
+\source
+\end{frame}
+
+% =============================================
+% CONTRIBUTION 2: Island biogeography
+\section{Island biogeography}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepblue] (current page.north west) rectangle ([yshift=-0.105\paperheight]current page.north east);
+\fill[deepblue!8] ([yshift=.13\paperheight]current page.south west) rectangle (current page.south east);
+\end{tikzpicture}
+\vspace{.05\textheight}
+{\color{deepblue}\Large\bfseries CONTRIBUTION 02}\par
+\vspace{.65cm}
+{\fontsize{29}{37}\selectfont\bfseries\color{deepblue} How do communities\\reassemble after disturbance?}\par
+\vspace{.72cm}
+{\large\color{black!65} Island biogeography  \textbullet{}  Alonso et al. (2015)}
+\end{frame}
+
+\renewcommand{\source}{\vfill{\tiny Alonso, Pinyol-Gallem\'i, Alcoverro \& Arthur (2015), \emph{Ecology Letters}, doi:10.1111/ele.12426.}}
+
+
+\begin{frame}{1. Can island biogeography predict community recovery?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.58\textwidth}
+\begin{itemize}\setlength\itemsep{.8em}
+\item \textbf{Natural experiment:} the 1998 ENSO bleaching event devastated coral cover in Lakshadweep reefs.
+\item A relatively lightly fished archipelago offered a rare test of \textbf{post-disturbance reassembly}.
+\item Followed \textbf{156 fish species}, in \textbf{7 trophic guilds}, across \textbf{3 atolls} (2000--2011).
+\end{itemize}
+\end{column}
+\begin{column}{.4\textwidth}
+\begin{block}{Question}
+Can stochastic colonisation and local extinction predict how a whole fish community reassembles?
+\end{block}
+\begin{center}
+\large \(\text{disturbance}\;\longrightarrow\;\text{reassembly}\)
+\end{center}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{2. Elementary processes: colonisation and extinction}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.51\textwidth}
+\begin{block}{Two-state Markov jump process}
+\centering
+\begin{tikzpicture}[>=Latex,baseline]
+\node[draw,rounded corners,fill=blue!8,minimum width=1.7cm,minimum height=.85cm] (a) at (0,0) {Absent (0)};
+\node[draw,rounded corners,fill=green!10,minimum width=1.7cm,minimum height=.85cm] (b) at (4.1,0) {Present (1)};
+\draw[->,thick,bend left=22] (a.north east) to node[above] {$c$} (b.north west);
+\draw[->,thick,bend left=22] (b.south west) to node[below] {$e$} (a.south east);
+\end{tikzpicture}
+\end{block}
+\[
+\frac{dp}{dt}=c(1-p)-ep,\qquad p^*=\frac{c}{c+e}.
+\]
+\end{column}
+\begin{column}{.47\textwidth}
+\begin{itemize}\setlength\itemsep{.65em}
+\item Each species switches between presence and absence.
+\item \textbf{Independence:} species transitions are statistically independent.
+\item \textbf{Neutrality:} species share the same $c$ and $e$ (within a modelled group).
+\item Expected equilibrium richness: \(S^*=S_P\,p^*\).
+\end{itemize}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{3. Test the simplest model---then relax neutrality}
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\hline
+\textbf{Model} & \textbf{Rates vary by} & \textbf{Parameters} & \textbf{AICc}\\
+\hline
+A & neither atoll nor guild & 2 & 1488.62\\
+B & atoll & 6 & 1494.39\\
+\alert{C} & \alert{trophic guild} & \alert{14} & \alert{1479.28}\\
+D & atoll $\times$ guild & 42 & 1508.57\\
+\hline
+\end{tabular}
+\end{center}
+\vspace{.8em}
+\begin{block}{Model comparison (Table 1)}
+The \textbf{guild-specific model C} gives the best balance of fit and parsimony (Akaike weight $\simeq 0.99$).
+\end{block}
+\small Fit colonisation/extinction transitions in \textbf{2000--2003}; use \textbf{2010--2011} as an out-of-sample check.
+\source
+\end{frame}
+
+\begin{frame}{4. A macroscopic signature: extinction rises with trophic level}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
+\begin{block}{What the data revealed}
+\begin{itemize}\setlength\itemsep{.7em}
+\item Extinction probability \textbf{increased sharply} from lower to higher trophic guilds.
+\item A quadratic relationship with trophic level fit the guild estimates well (adjusted $R^2=0.97$).
+\item Colonisation showed \textbf{no comparable monotonic trend} with trophic level.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{.46\textwidth}
+\begin{center}
+\only<1>{%
+\begin{tikzpicture}[x=1.05cm,y=1cm,>=Latex]
+\draw[->] (0,0)--(3.8,0) node[below,font=\scriptsize] {Trophic level};
+\draw[->] (0,0)--(0,3.0) node[above,align=center,font=\scriptsize] {Extinction\\probability};
+\draw[very thick,orange!85!black,domain=.3:3.35,samples=50] plot (\x,{.15+.22*\x*\x});
+\foreach \x/\y in {.6/.25,1.3/.52,2.1/1.15,2.85/1.95,3.3/2.58}
+  \fill[blue!70] (\x,\y) circle (2pt);
+\node[font=\tiny,align=center] at (2.05,-.7) {Conceptual sketch;\\not measured data};
+\end{tikzpicture}
+}%
+\only<2>{%
+\vspace{-.25em}
+\makebox[\linewidth][c]{\includegraphics[width=0.95\linewidth]{DA_Fig_4_Upper_upright.pdf}}\\[-.35em]
+{\scriptsize\color{deepblue}\bfseries Empirical extinction estimates across trophic guilds}
+}%
+\end{center}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{5. Beyond neutrality: a simple model exposes trophic vulnerability}
+\begin{enumerate}\setlength\itemsep{.75em}
+\item \textbf{Neutrality is scale-dependent:} approximately valid \emph{within} trophic guilds, not across the entire fish community.
+\item \textbf{Simple stochastic models predict recovery:} guild-based colonisation/extinction rates explain much of the reassembly.
+\item \textbf{A conservation implication:} higher trophic levels are more extinction-prone even without intensive targeted fishing.
+\end{enumerate}
+\vspace{.5em}
+\begin{block}{Take-home message}
+Adding one biologically meaningful distinction---\alert{trophic identity}---to an elementary stochastic process reveals a systematic, emergent pattern of \textbf{trophic downgrading}.
+\end{block}
+\source
+\end{frame}
+
+
+% A single follow-up slide after contribution 2; all other examples unchanged.
+\begin{frame}{Beyond island biogeography: a framework to analyzed presence data}
+
+\begin{block}{\texttt{island}: stochastic island biogeography in R}
+\small Estimate colonisation--extinction rates from presence--absence time series; compare models with environmental covariates and imperfect detection.
+\end{block}
+\vspace{.1em}
+{\large\color{deepblue}\bfseries One framework, several research directions}\par
+\vspace{.15em}
+\begin{itemize}\setlength\itemsep{.28em}
+\item \textbf{Community timescales:} turnover time and temporal $\beta$-diversity.\\[-1pt]
+{\scriptsize Ontiveros et al. (2021), \emph{Ecology} 102:e03247.}
+\item \textbf{Climate and microbial dispersal:} changing airborne microbiota.\\[-1pt]
+{\scriptsize Ontiveros et al. (2021), \emph{Scientific Reports} 11:20223.}
+\item \textbf{Assembly strategies:} colonisation--persistence trade-offs.\\[-1pt]
+{\scriptsize Ontiveros et al. (2023), \emph{Proceedings B} 290:20230709.}
+\item \textbf{Spatial $\beta$-diversity:} Jaccard dissimilarity under species independence and heterogeneous occupancy.\\[-1pt]
+{\scriptsize Iritani, Ontiveros, Alonso et al. (2025), \emph{Ecography} e07737.}
+\end{itemize}
+\vfill
+\vspace{-.45em}
+{\tiny\color{black!70}R package: Ontiveros et al. (2019), \emph{Methods Ecol. Evol.} 10:1108--1117. \quad \url{https://cran.r-project.org/package=island}}
+\end{frame}
+
+% =============================================
+% CONTRIBUTION 3: Stochastic epidemics
+\section{Stochastic epidemics}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepblue] (current page.north west) rectangle ([yshift=-0.105\paperheight]current page.north east);
+\fill[deepblue!8] ([yshift=.13\paperheight]current page.south west) rectangle (current page.south east);
+\end{tikzpicture}
+\vspace{.05\textheight}
+{\color{deepblue}\Large\bfseries CONTRIBUTION 03}\par
+\vspace{.65cm}
+{\fontsize{29}{37}\selectfont\bfseries\color{deepblue} Can random events\\generate epidemic cycles?}\par
+\vspace{.72cm}
+{\large\color{black!65} Stochastic amplification  \textbullet{}  Alonso, McKane \& Pascual (2007)}
+\end{frame}
+
+\renewcommand{\source}{\vfill{\tiny Alonso, McKane \& Pascual (2007), \emph{J. R. Soc. Interface} 4:575--582.}}
+
+
+\begin{frame}{1. Why do epidemics oscillate?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\begin{itemize}\setlength\itemsep{.75em}
+\item Measles and whooping cough show pronounced annual, biennial and irregular epidemic cycles.
+\item The prevailing explanation stressed \textbf{seasonal forcing} interacting with nonlinear deterministic dynamics.
+\item But a deterministic SIR system can approach a \textbf{stable equilibrium} through damped oscillations.
+\end{itemize}
+\end{column}
+\begin{column}{.42\textwidth}
+\begin{block}{Central question}
+Can \alert{random infection and demographic events} sustain large, regular epidemics \emph{without seasonal forcing}?
+\end{block}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+\begin{frame}{2. Start with individual events, not imposed noise}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.51\textwidth}
+\begin{block}{Open stochastic SIR process}
+\begin{align*}
+S+I &\xrightarrow{\beta} 2I\\
+S &\xrightarrow{\eta} I\\
+I &\xrightarrow{\gamma} R\\
+I,R &\xrightarrow{\delta} S
+\end{align*}
+\end{block}
+\end{column}
+\begin{column}{.47\textwidth}
+\begin{itemize}\setlength\itemsep{.6em}
+\item Infection within a city ($\beta$) or introduced from outside ($\eta$).
+\item Recovery ($\gamma$) and demographic turnover ($\delta$).
+\item Constant population size: death immediately replaced by a susceptible birth.
+\item \textbf{No seasonality required.}
+\end{itemize}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+% Visual bridge from an individual-based SIR model to the spectral description.
+% The left-hand original (a,b) figure is reused from the challenges introduction.
+% Right-hand quasi-cycle traces are illustrative, not field observations.
+\begin{frame}{From epidemic fluctuations to a characteristic period}
+\vspace{.15em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.43\textwidth}
+    \centering
+    {\small\bfseries\color{deepblue}Microscopic SIR events and an epidemic realization}\\[.35em]
+    \includegraphics[width=.95\linewidth,height=.67\textheight,keepaspectratio]{intro_figures/challenge_3.png}\\[-.1em]
+    {\tiny Alonso, McKane \& Pascual (2007).}
+  \end{column}
+  \begin{column}{.55\textwidth}
+    \centering
+    {\small\bfseries\color{deepblue}Fluctuations in the number of infectives}\\[.2em]
+    \includegraphics[width=\linewidth,height=.235\textheight,keepaspectratio]{epidemics_figures/quasicycle_timeseries_1.pdf}
+    \\[.15em]
+    \only<1>{\parbox{.96\linewidth}{\centering\small Irregular outbreaks can nonetheless exhibit a \textbf{preferred timescale}.}}
+    \only<2->{%
+      {\small\bfseries\color{deepblue}A characteristic separation between peaks}\\[.1em]
+      \includegraphics[width=\linewidth,height=.235\textheight,keepaspectratio]{epidemics_figures/quasicycle_timeseries_2.pdf}\\[-.25em]
+      {\scriptsize A preferred period is not strict periodicity.}
+    }
+  \end{column}
+\end{columns}
+\vfill
+{\tiny Right-hand trajectories: schematic stochastic quasi-cycle, illustrating the typical timescale (not empirical incidence data).}
+\end{frame}
+
+\begin{frame}{3. From demographic noise to a predicted spectrum}
+\begin{block}{Master equation $\longrightarrow$ system-size expansion}
+\[
+\frac{d\boldsymbol\xi}{dt}=J\boldsymbol\xi+\boldsymbol\zeta(t),\qquad
+\langle\zeta_i(t)\zeta_j(t')\rangle=D_{ij}\,\delta(t-t').
+\]
+\end{block}
+\begin{itemize}
+\item $J$ describes the deterministic return toward endemic equilibrium.
+\item $D$ is \textbf{derived from the microscopic transition rates}, not chosen ad hoc.
+\end{itemize}
+\vspace{.4em}
+\begin{center}
+\large $\displaystyle P(\omega)=\frac{\alpha+B\omega^2}{(\omega^2-\Omega_0^2)^2+\Gamma^2\omega^2}$
+\end{center}
+\begin{center}\alert{Random events are selectively amplified at particular frequencies.}\end{center}
+\source
+\end{frame}
+\begin{frame}{4. Amplification is not the same as coherence}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{block}{Two independent questions}
+\textbf{Amplification:} how much total variance?
+\[A_0=\int_{-\infty}^{\infty}P(\omega)\,d\omega\]
+\textbf{Coherence:} how much spectral power is concentrated near the peak?
+\[c=\frac{A_p}{A_0}\]
+\end{block}
+\end{column}
+\begin{column}{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=.59\textheight,keepaspectratio]{epidemics_figures/alonso_Fig03_original.pdf}\\
+{\tiny Original Figure 3: Alonso, McKane \& Pascual (2007).}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+\begin{frame}{5. A phase diagram for stochastic epidemic cycles}
+% Four views: full Figure 4, then enlarged panels B, A and C.
+\only<1>{%
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.56\textwidth}
+\centering
+%\includegraphics[height=.75\textheight,keepaspectratio]{epidemics_figures/figure4_highres_page.png}
+\includegraphics[height=.85\textheight,keepaspectratio]{epidemics_figures/alonso_Fig04.pdf}
+\end{column}
+\begin{column}{.42\textwidth}
+{\small\bfseries Figure 4: the complete picture}\par
+{\scriptsize (b) Dynamical regimes; (a) noise amplification; (c) coherence.}\par
+\vspace{.12em}
+{\scriptsize\textbf{Disease symbols (Fig.~4):}}\par
+\vspace{.55em}
+{\setlength{\fboxsep}{4pt}%
+\colorbox{blue!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\centering\scriptsize
+$\triangle$ Measles \quad $\diamond$ Whooping cough\\[.22em]
+$\circ$ Chickenpox \quad $\square$ Rubella\\[.28em]
+{\tiny Filled symbols: after vaccination.}%
+}}}
+\vspace{.3em}
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[very thick,-{Latex[length=4mm,width=3mm]},red!80!black] (0,1.0)--(0,-.9);
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,.65) {Vaccination};
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,-.1) {reduces $\beta/\gamma$};
+\end{tikzpicture}
+\end{center}
+\end{column}
+\end{columns}
+}
+\only<2>{%
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.65\textwidth}
+\centering\includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{epidemics_figures/figure4_panel_b_Improved.png}
+\end{column}
+\begin{column}{.33\textwidth}
+{\small\bfseries (b) Dynamical regimes}\par
+{\scriptsize Vaccination can move a system downward through distinct dynamical regimes.}\par
+\vspace{.12em}
+{\scriptsize\textbf{Disease symbols (Fig.~4):}}\par
+\vspace{.55em}
+{\setlength{\fboxsep}{4pt}%
+\colorbox{blue!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\centering\scriptsize
+$\triangle$ Measles \quad $\diamond$ Whooping cough\\[.22em]
+$\circ$ Chickenpox \quad $\square$ Rubella\\[.28em]
+{\tiny Filled symbols: after vaccination.}%
+}}}
+\vspace{.3em}
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[very thick,-{Latex[length=4mm,width=3mm]},red!80!black] (0,1.0)--(0,-.9);
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,.65) {Vaccination};
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,-.1) {reduces $\beta/\gamma$};
+\end{tikzpicture}
+\end{center}
+\end{column}
+\end{columns}
+}
+\only<3>{%
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.65\textwidth}
+\centering\includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{epidemics_figures/figure4_panel_a_Improved.png}
+\end{column}
+\begin{column}{.33\textwidth}
+{\small\bfseries (a) Amplification}\par
+{\scriptsize Demographic noise amplification changes as transmission decreases.}\par
+\vspace{.12em}
+{\scriptsize\textbf{Disease symbols (Fig.~4):}}\par
+\vspace{.55em}
+{\setlength{\fboxsep}{4pt}%
+\colorbox{blue!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\centering\scriptsize
+$\triangle$ Measles \quad $\diamond$ Whooping cough\\[.22em]
+$\circ$ Chickenpox \quad $\square$ Rubella\\[.28em]
+{\tiny Filled symbols: after vaccination.}%
+}}}
+\vspace{.3em}
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[very thick,-{Latex[length=4mm,width=3mm]},red!80!black] (0,1.0)--(0,-.9);
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,.65) {Vaccination};
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,-.1) {reduces $\beta/\gamma$};
+\end{tikzpicture}
+\end{center}
+\end{column}
+\end{columns}
+}
+\only<4>{%
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.65\textwidth}
+\centering\includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{epidemics_figures/figure4_panel_c_Improved.png}
+\end{column}
+\begin{column}{.33\textwidth}
+{\small\bfseries (c) Coherence}\par
+{\scriptsize The concentration of spectral power also changes across the parameter space.}\par
+\vspace{.12em}
+{\scriptsize\textbf{Disease symbols (Fig.~4):}}\par
+\vspace{.55em}
+{\setlength{\fboxsep}{4pt}%
+\colorbox{blue!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\centering\scriptsize
+$\triangle$ Measles \quad $\diamond$ Whooping cough\\[.22em]
+$\circ$ Chickenpox \quad $\square$ Rubella\\[.28em]
+{\tiny Filled symbols: after vaccination.}%
+}}}
+\vspace{.3em}
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[very thick,-{Latex[length=4mm,width=3mm]},red!80!black] (0,1.0)--(0,-.9);
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,.65) {Vaccination};
+\node[anchor=west,align=left,text width=2.6cm,font=\scriptsize] at (.18,-.1) {reduces $\beta/\gamma$};
+\end{tikzpicture}
+\end{center}
+\end{column}
+\end{columns}
+}
+\source
+\end{frame}
+
+% =============================================
+% CONTRIBUTION 4: HIV in Madagascar
+\section{HIV in Madagascar}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepblue] (current page.north west) rectangle ([yshift=-0.105\paperheight]current page.north east);
+\fill[deepblue!8] ([yshift=.13\paperheight]current page.south west) rectangle (current page.south east);
+\end{tikzpicture}
+\vspace{.05\textheight}
+{\color{deepblue}\Large\bfseries CONTRIBUTION 04}\par
+\vspace{.65cm}
+{\fontsize{29}{37}\selectfont\bfseries\color{deepblue} When does an epidemic\\suddenly take off?}\par
+\vspace{.72cm}
+{\large\color{black!65} HIV transmission  \textbullet{}  Alonso \& Vallès (2023)}
+\end{frame}
+
+\renewcommand{\source}{\vfill{\tiny Alonso \& Vall\`es (2023), \emph{Infectious Diseases of Poverty} 12:112.}}
+
+
+\begin{frame}{1. Madagascar: a concentrated epidemic---for how long?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}
+\begin{itemize}\setlength\itemsep{.65em}
+\item HIV prevalence was \textbf{low in the general population}, but higher in vulnerable groups.
+\item Several established risk factors for transmission were present.
+\item What mechanisms might generate a \textbf{delayed yet rapid} shift toward a generalized epidemic?
+\end{itemize}
+\end{column}
+\begin{column}{.42\textwidth}
+\begin{block}{The central puzzle}
+A low observed prevalence need not imply weak underlying transmission potential.
+\end{block}
+\vspace{.5em}
+\centering\Large \(\text{slow start}\;\longrightarrow\;\text{rapid growth}\)
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{2. Microscopic mechanism: who contacts whom?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.54\textwidth}
+\centering\includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{hiv_figures/fig1_model.png}
+\end{column}
+\begin{column}{.44\textwidth}
+\begin{itemize}\setlength\itemsep{.55em}
+\item \textbf{Sexual transmission} between heterogeneous population groups.
+\item \textbf{Acute infection}: short period of high infectiousness.
+\item \textbf{Chronic infection}: longer period with lower infectiousness.
+\item Demography, ageing, and movement into/out of sex work.
+\end{itemize}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{3. From slow establishment to rapid expansion}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.55\textwidth}
+\centering
+\only<1>{%
+{\small\bfseries\color{deepblue}Sex workers: sparse data, reconstructed dynamics}\par
+\vspace{.25em}
+\includegraphics[width=\linewidth,height=.59\textheight,keepaspectratio]{hiv_figures/fig5_SW_upright.pdf}\par
+\vspace{.2em}{\scriptsize Orange bars: scarce historical observations; blue curves: model projections.}}
+\only<2>{%
+{\small\bfseries\color{deepblue}General population: projected epidemic expansion}\par
+\vspace{.25em}
+\includegraphics[width=\linewidth,height=.59\textheight,keepaspectratio]{hiv_figures/fig5_GP_upright.pdf}\par
+\vspace{.2em}{\scriptsize Model-based projections conditional on the fitted assumptions.}}
+\end{column}
+\begin{column}{.43\textwidth}
+\begin{block}{Conditional model projections}
+\begin{itemize}
+\item Long initial period at low prevalence.
+\item A \textbf{sigmoid-like take-off} over a much shorter interval.
+\item Earlier and stronger increase among sex workers than in the general population.
+\end{itemize}
+\end{block}
+\scriptsize Figure 5: Antananarivo; limited historical observations and projected trajectories. \textbf{Not observed future prevalence.}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{4. How can a concentrated epidemic become generalized?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.59\textwidth}
+\centering\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{hiv_figures/fig6_network.png}
+\end{column}
+\begin{column}{.39\textwidth}
+\begin{enumerate}\setlength\itemsep{.5em}
+\item Initial transmission within key populations.
+\item \textbf{Bridge contacts} seed infections in the general population.
+\item Age-disparate relationships and transactional sex can support sustained transmission.
+\end{enumerate}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{5. Emergence, prediction---and uncertainty}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\begin{block}{Mechanistic insight}
+The \textbf{interaction of sexual contact patterns and infection-stage biology} can produce a delayed, strongly nonlinear rise in HIV prevalence.
+\end{block}
+\begin{itemize}\setlength\itemsep{.45em}
+\item The study projected a possible transition around 2020--2022 and high prevalence by 2033 \emph{under its assumptions}.
+\item A deterministic, structured ODE model: \textbf{nonlinearity, not stochastic amplification}, is the key mechanism here.
+\end{itemize}
+\end{column}
+\begin{column}{.42\textwidth}
+\begin{block}{Important caveat}
+These are \textbf{scenario-dependent projections}, not evidence that the transition has occurred.
+\end{block}
+\small Limited surveillance data, simplified contact mixing, and omitted processes constrain predictive confidence.
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+% =============================================
+% CONTRIBUTION 5: Stability inference
+\section{Stability inference}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepblue] (current page.north west) rectangle ([yshift=-0.105\paperheight]current page.north east);
+\fill[deepblue!8] ([yshift=.13\paperheight]current page.south west) rectangle (current page.south east);
+\end{tikzpicture}
+\vspace{.05\textheight}
+{\color{deepblue}\Large\bfseries CONTRIBUTION 05}\par
+\vspace{.65cm}
+{\fontsize{29}{37}\selectfont\bfseries\color{deepblue} Can fluctuations reveal\\the hidden mechanisms?}\par
+\vspace{.72cm}
+{\large\color{black!65} Stability from time series  \textbullet{}  Megías et al. (2026, submitted)}
+\end{frame}
+
+\renewcommand{\source}{\vfill{\tiny Meg\'ias, Ontiveros, Alonso \& Capit\'an (2026), submitted preprint.}}
+
+
+\begin{frame}{1. Can we measure stability without measuring every interaction?}
+\centering
+\includegraphics[width=.86\textwidth,height=.51\textheight,keepaspectratio]{stability_figures/fig1_framework.png}
+\vspace{.1cm}
+\begin{block}{The inverse problem}
+We observe \textbf{abundance time series}---not the complete $S\times S$ interaction network.
+
+\medskip
+Can we identify \textbf{community stability regimes} from the fluctuations themselves?
+\end{block}
+\source
+\end{frame}
+
+\begin{frame}{2. From many interacting species to one effective stochastic process}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.53\textwidth}
+\begin{block}{Starting point: stochastic GLV}
+\[\frac{\dot x_i}{x_i}=r-x_i+\sum_{j\ne i}a_{ij}(t)x_j+\text{environmental noise}\]
+\end{block}
+\small Random interactions are described by a few statistics:
+\[\mathbb E[a_{ij}]=\frac{\mu}{S},\qquad \mathrm{Var}(a_{ij})=\frac{\sigma_{\rm int}^{2}}{S}.\]
+\end{column}
+\begin{column}{.44\textwidth}
+\begin{block}{Dynamical mean-field theory}
+In a species-rich community, the collective influence of all other species is summarized by a \textbf{representative species}:
+\[{\frac{\dot x}{x}=r-\sigma_{\rm env}^{2}-x+\mu M+\eta(t)}\]
+\end{block}
+\small \alert{No reconstruction of individual pairwise interactions is required.}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{3. A predicted transition: stable coexistence or quasi-extinction?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.58\textwidth}
+\centering\includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{stability_figures/gamma_fit_AB_fixed.pdf}
+\end{column}
+\begin{column}{.40\textwidth}
+\begin{block}{Gamma stationary distribution}
+\[P(x)\propto x^{\alpha-1}e^{-x/\theta},\qquad \mathrm{CV}=\frac{1}{\sqrt\alpha}.\]
+\end{block}
+\begin{itemize}\setlength\itemsep{.45em}
+\item $\alpha>1$: \textbf{stable coexistence}; low probability near zero.
+\item $\alpha<1$: \textbf{quasi-extinction}; frequent near-zero abundance.
+\end{itemize}
+\end{column}
+\end{columns}
+\source
+\end{frame}
+
+\begin{frame}{4. Inference: a phase diagram grounded in real communities}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.62\textwidth}
+\centering
+% Reveal the three original vector panels one after another, in a fixed position.
+\only<1>{\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{stability_figures/pd_a_label_mulog.pdf}}
+\only<2>{\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{stability_figures/estimated_alpha_all_new_label.pdf}}
+\only<3>{\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{stability_figures/multiple_boxplot_cv_log_label.pdf}}
+\end{column}
+\begin{column}{.36\textwidth}
+\begin{itemize}\setlength\itemsep{.55em}
+\item Infer $\mu$, $\sigma_{\rm int}$ and $\sigma_{\rm env}$ from \textbf{short time series across many species}.
+\item Environmental variability \textbf{shrinks the stable-coexistence region}.
+\item Eight datasets: forests, plankton, rodents, birds, fish and gut microbiota.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{.0em}
+{\fontsize{7.1}{8.0}\selectfont
+\setlength{\tabcolsep}{8pt}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\textcolor{black}{$\bullet$}\,\textbf{BCI}: Barro Colorado Island &
+\textcolor{blue}{$\bullet$}\,\textbf{LZ}: Lake Z\"urich zooplankton\\
+\textcolor{pink!75!red}{$\bullet$}\,\textbf{LMz}: Lake M\"uggelsee zooplankton &
+\textcolor{yellow!80!orange}{$\bullet$}\,\textbf{LMp}: Lake M\"uggelsee phytoplankton\\
+\textcolor{green!65!black}{$\blacksquare$}\,\textbf{ECNASAP}: Groundfish &
+\textcolor{orange}{$\times$}\,\textbf{PP}: Rodents\\
+\textcolor{red}{$\blacktriangle$}\,\textbf{WG}: Women's gut microbiome &
+\textcolor{purple}{$+$}\,\textbf{NABBS}: Bird survey
+\end{tabular}
+\end{center}
+}
+\source
+\end{frame}
+
+\begin{frame}{5. From patterns back to processes---and ecological risk}
+\begin{enumerate}\setlength\itemsep{.8em}
+\item \textbf{Start with fluctuations}, not an experimentally measured interaction matrix.
+\item \textbf{Infer effective mechanisms}: average interaction, interaction heterogeneity and environmental variability.
+\item \textbf{Locate the dynamical regime} and estimate the probability of a species approaching quasi-extinction.
+\end{enumerate}
+\vspace{.5em}
+\begin{block}{Take-home message}
+\textbf{We do not need to reconstruct the entire ecological interaction network to understand community stability.}
+
+The statistical properties of species interactions and environmental fluctuations can be inferred from abundance time series, allowing us to identify stability regimes and quantify quasi-extinction risk.
+\end{block}
+\scriptsize Caveat: quasi-extinction risk is the probability of very low abundance, not literal extinction; estimates depend on the model assumptions and selected interacting core.
+\source
+\end{frame}
+
+
+% -------------------------------------------------------------
+% Three draft concluding frames: editable LaTeX text.
+\section{Conclusions}
+\begin{frame}{What connects these five contributions?}
+\begin{center}
+\Large\bfseries\color{deepblue}Micro-processes $\longrightarrow$ collective dynamics
+\end{center}
+\vspace{.35em}
+\begin{enumerate}\setlength\itemsep{.75em}
+\item \textbf{Birth, death and dispersal} can produce large-scale biodiversity patterns.
+\item \textbf{Colonisation and extinction} can explain recovery---and systematic differences across trophic guilds.
+\item \textbf{Infection and recovery} can amplify demographic noise into coherent epidemic cycles.
+\item \textbf{Heterogeneous sexual contacts} can yield long delays followed by rapid epidemic expansion.
+\item \textbf{Interaction statistics and environmental forcing} shape coexistence and quasi-extinction risk.
+\end{enumerate}
+\vspace{.3em}
+\begin{block}{Common lesson}
+Complex collective patterns do not necessarily require equally complex elementary rules.
+\end{block}
+\end{frame}
+
+\begin{frame}{What does stochasticity contribute?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{block}{Not just measurement error}
+\begin{itemize}\setlength\itemsep{.55em}
+\item \textbf{Demographic randomness} emerges from discrete individual events.
+\item \textbf{Environmental fluctuations} continually force biological dynamics.
+\item The system's \textbf{nonlinear response} can amplify or filter these fluctuations.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{block}{What becomes observable?}
+\begin{itemize}\setlength\itemsep{.55em}
+\item Abundance distributions and ecological turnover
+\item Oscillation amplitude, period and coherence
+\item Stability regimes and the risk of low abundance
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{.75em}
+\begin{center}
+\Large\color{deepblue}\bfseries Fluctuations are a signal of the dynamics---not merely noise around it.
+\end{center}
+\end{frame}
+
+\begin{frame}{From patterns to processes---and back}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.4cm]
+\node[draw=deepblue,very thick,rounded corners,fill=blue!5,text width=4.2cm,align=center,minimum height=1.65cm] (p) {\Large\bfseries Mechanisms\\[.15em]\normalsize individual events, interactions, environmental forcing};
+\node[draw=deepblue,very thick,rounded corners,fill=blue!5,text width=4.2cm,align=center,minimum height=1.65cm,right=2.45cm of p] (q) {\Large\bfseries Patterns\\[.15em]\normalsize abundances, fluctuations, phase transitions};
+\draw[->,ultra thick,teal!75!black,bend left=24] (p.north east) to node[above,align=center,font=\small] {\textbf{Prediction}\\stochastic modelling} (q.north west);
+\draw[->,ultra thick,orange!85!black,bend left=24] (q.south west) to node[below,align=center,font=\small] {\textbf{Inference}\\statistical theory $+$ data} (p.south east);
+\end{tikzpicture}
+\end{center}
+\vspace{.15em}
+\begin{block}{The scientific challenge ahead}
+Find the \alert{minimal, testable dynamical description} that explains observed patterns---while recognizing that different mechanisms can produce similar outcomes.
+\end{block}
+\vspace{-.2em}
+\begin{center}
+\large\bfseries\color{deepblue}Understanding emergence requires both directions.
+\end{center}
+\end{frame}
+
+
+
+% -------------------------------------------
+% Closing messages: Serengeti photo from Alonso's original slide,
+% and portraits cropped from Alonso's collaborators slide.
+% Scenic pause: a full-frame crop of the original Serengeti photograph.
+% Advance once to show Poincare's quotation and the personal message.
+\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{closing_figures/serengeti_landscape_closeup.png}}
+\begin{frame}[plain]
+\setbeamertemplate{footline}{}
+\end{frame}
+\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{closing_figures/serengeti_background.png}}
+\begin{frame}[plain]
+\setbeamertemplate{footline}{}
+\vspace{.18cm}
+\begin{center}
+{\LARGE\bfseries\color{deepblue}A message to young scientists}
+\end{center}
+\vspace{.15cm}
+\begin{quote}
+\normalsize\itshape
+``The scientist does not study nature because it is useful; he studies it because he delights in it, and he delights in it because it is beautiful.''
+\end{quote}
+\hfill {\small\bfseries Henri Poincar\'e}\hspace{.35cm}
+\vspace{.05cm}
+\begin{center}
+\begin{minipage}{.89\textwidth}
+\normalsize
+In science---and in life---we should \textbf{embrace uncertainty}, and be thankful for it.
+\par\vspace{.18cm}
+Unexpected events are always an \textbf{opportunity}.
+\par\vspace{.18cm}
+And please, be enthusiastic and absolutely happy about the achievements of others as if they were yours.
+\par\vspace{.17cm}
+\centering {\Large\bfseries\color{deepblue}Science is a common enterprise.}
+\end{minipage}
+\end{center}
+\end{frame}
+\usebackgroundtemplate{}
+
+\begin{frame}[plain]
+\setbeamertemplate{footline}{}
+\begin{center}
+{\Huge\bfseries\color{deepblue}My team\ldots}\par\vspace{.20cm}
+{\Large Science is teamwork.}
+\end{center}
+\vspace{.34cm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.19\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{closing_figures/captain.png}\\[.12cm]
+{\small Jos\'e A. Capit\'an}
+\end{column}
+\begin{column}{.19\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{closing_figures/megias.png}\\[.12cm]
+{\small Alberto Meg\'ias}
+\end{column}
+\begin{column}{.19\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{closing_figures/ontiveros.png}\\[.12cm]
+{\small Vicente J. Ontiveros}
+\end{column}
+\begin{column}{.19\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{closing_figures/aguirre.png}\\[.12cm]
+{\small Leo Aguirre}
+\end{column}
+\begin{column}{.19\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{closing_figures/ying_jie_wang.png}\\[.12cm]
+{\small Ying-Jie Wang}
+\end{column}
+\end{columns}
+\vspace{.33cm}
+\begin{center}
+{\normalsize To all my collaborators, students, and postdocs---past and present---}\par
+{\normalsize who have made these scientific journeys possible.}\par
+\vspace{.37cm}
+{\fontsize{33}{39}\selectfont\bfseries\color{deepblue}Thank you!}
+\end{center}
+\vfill
+{\tiny\color{black!50} Portraits reproduced from the collaborators slide supplied for this seminar; illustrative selection, not a complete current team roster.}
+\end{frame}
+
+\end{document}
