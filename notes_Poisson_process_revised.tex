@@ -7,8 +7,10 @@ The Poisson process is the simplest continuous-time stochastic model of individu
 \end{equation}
 For a sufficiently small time interval $dt$, we assume
 \begin{align}
+\label{eq:pbdt_1}
  \Pb\{X(t+dt)=n+1\mid X(t)=n\}&=\lambda\,dt+o(dt),\\
  \Pb\{X(t+dt)=n\mid X(t)=n\}&=1-\lambda\,dt+o(dt),
+\label{eq:pbdt_2}
 \end{align}
 with probabilities of two or more arrivals in $dt$ of order $o(dt)$. The rate $\lambda$ has units of inverse time. The mean number of arrivals over an interval of length $t$ is $\lambda t$.
 
