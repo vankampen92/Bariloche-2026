@@ -352,21 +352,21 @@ well as extinction.
 
 \paragraph{Application: population collapse under harvesting.}
 In an exploited resource population, the transition rates may combine
-reproduction, density-dependent mortality, immigration, and saturating
-harvesting. One illustrative choice is
+reproduction, density independent mortality, density-dependent mortality, immigration, and saturating harvesting. One illustrative choice is
 \begin{equation}
- g_n=\lambda+bn,\qquad
- r_n=dn+\frac{b}{K}n(n-1)+\frac{hn}{a+n}.
+ g_n=\lambda+\beta\,n,\qquad
+ r_n=\delta_0n+\frac{\delta_1}{K}n(n-1)+\frac{\alpha\,n}{1+\alpha\tau\,n}.
  \label{eq:ext-harvest-example}
 \end{equation}
-Here the last term represents Holling-type-II harvesting. These rates
-are presented only as an \emph{illustrative model}, not as the exact
-microscopic rates in any particular publication. For collapse, choose a
-low-abundance threshold $n_c$ and set $T_n=0$ for $n\leq n_c$; for
+It is important to note that this is not the only possible choice to introduce logistic growth in the resource. An alternative choice would be: 
+\begin{equation}
+ g_n=\lambda+\beta\,\left(1+\frac{n}{K}\right)\,n,\qquad
+ r_n=\delta_0n+\frac{\alpha\,n}{1+\alpha\tau\,n}.
+ \label{eq:ext-harvest-example_}
+\end{equation}
+These two choices correspond to a different set of elementary processes governing the dynamics of the system at the individual level. While the first choice assumes that as two individual resources encounter (at rate $\delta_1$) one of them dies, the second assumes that the resource per capita birth rate is density dependent and vanishes as the system reaches full carrying capacity, $K$. Both set of processes produce the same deterministic dynamics for the average density of resoruces: logistic growth, but fluctuations will be described by different probability distributions \citep{Haegeman11}. In any case, the last term in the equation for $r_n$ represents Holling-type-II harvesting. These rates are presented only as an \emph{illustrative model}, not as the exact microscopic rates in any particular publication. For collapse, choose a low-abundance threshold $n_c$ and set $T_n=0$ for $n\leq n_c$. For
 recovery, select an upper threshold instead. The backward equation
-then gives a set of linear relations for the expected threshold-crossing
-times, as in the work of Cuenda, Llorente, and Capit\'an (2020).
-If $\lambda>0$, zero is no longer absorbing: the distinction between
+then gives a set of linear relations for the expected threshold-crossing times, as in the work of Cuenda, Llorente, and Capit\'an (2020). If $\lambda>0$, zero is no longer absorbing: the distinction between
 \emph{first arrival at zero} and \emph{permanent extinction} must then
 be kept explicit.
 
