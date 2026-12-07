@@ -81,7 +81,7 @@ dividing by $dt$, and taking $dt\to0$ gives the \emph{multidimensional
 master equation}:
 \begin{equation}
  \boxed{\displaystyle
- \frac{\partial P(\mathbf n,t)}{\partial t}
+ \frac{dP(\mathbf n,t)}{dt}
  =\sum_{k=1}^{M}\left[
     a_k(\mathbf n-\boldsymbol\nu_k)
     P(\mathbf n-\boldsymbol\nu_k,t)
@@ -147,7 +147,7 @@ three ways in which the configuration $(n,p)$ can be reached:
 The probability also decreases whenever one of the three events occurs in
 $(n,p)$. The master equation is therefore
 \begin{align}
- \frac{\partial P(n,p,t)}{\partial t}={}&
+ \frac{dP(n,p,t)}{dt}={}&
        b(n-1)P(n-1,p,t) \nonumber\\
  &+a(n+1)(p-1)P(n+1,p-1,t) \nonumber\\
  &+d(p+1)P(n,p+1,t) \nonumber\\
@@ -212,10 +212,9 @@ Stochastic population dynamics can generate correlations even when the
 initial abundances are independent.
 
 A deterministic limit can also be motivated by introducing a system-size
-parameter $\Omega$ (for example, habitat area) and density variables
-$x=n/\Omega$, $y=p/\Omega$. For a fixed encounter coefficient $\alpha$,
-we then write the predation rate as $\alpha np/\Omega$ so that all
-macroscopic rates scale with $\Omega$. If relative fluctuations become
+parameter $\Omega$ (for example, habitat) and density variables
+$x=n/\Omega$, $y=p/\Omega$. For a fixed encounter coefficient $a$,
+we then write the total predation rate (or resource depletion) as $a\Omega (n/\Omega) (p/\Omega)$ and define a new rate $\alpha$ as $a\,\Omega$, which, as a macroscopic rate, scales linearly with $\Omega$. If relative fluctuations become
 negligible as $\Omega$ increases, the limiting densities satisfy
 \begin{equation}
  \frac{dx}{dt}=bx-\alpha xy,\qquad
