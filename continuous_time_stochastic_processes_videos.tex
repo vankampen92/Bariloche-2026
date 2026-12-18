@@ -1,0 +1,84 @@
+% Include with \input{continuous_time_stochastic_processes_videos}.
+% Load hyperref in the main document preamble if needed.
+
+\section{Video guide to continuous-time stochastic processes}
+\label{sec:continuous-time-stochastic-processes-videos}
+
+This guide follows the sequence of the course, from Poisson counting to
+continuous-time Markov chains, population models and exact simulation.
+A useful search distinction is between the time variable and the state
+space. Our counting and population models run in continuous time and
+take discrete values. Lectures on \emph{continuous-time Markov chains},
+\emph{Markov jump processes}, and \emph{birth--death processes} are
+therefore especially relevant.
+
+\subsection*{Core viewing}
+
+\begin{enumerate}
+\item \textbf{Poisson counting and exponential waiting times.}
+Start with Robert Gallager's MIT OpenCourseWare lecture
+\href{https://www.youtube.com/watch?v=qxaBDDib9_A}{\emph{Poisson
+(The Perfect Arrival Process)}}. Compare the descriptions in terms of
+event counts and interarrival times. Then use the notes to derive
+the forward balance equation for the count and solve it with a
+probability generating function.
+
+\item \textbf{Transition rates, generators and master equations.}
+Watch \href{https://www.youtube.com/watch?v=kSKUBXRN0DI}{\emph{Continuous-Time
+Markov Chains, Generator Matrix, Kolmogorov Equations}}. With the row
+convention for transition probabilities, compare the forward equation
+$P'(t)=P(t)Q$ with the backward equation $P'(t)=QP(t)$. The forward
+equation evolves the probabilities of the destination states. The
+backward equation acts on the starting state, which is the viewpoint
+we use to calculate extinction times.
+\href{https://nptel.ac.in/courses/111102014/lesson/73076}{Alternative
+lecture on the generator and Kolmogorov equations (NPTEL).}
+
+\item \textbf{Birth--death processes and stationary distributions.}
+Watch S.~Dharmaraja's
+\href{https://www.youtube.com/watch?v=r0-OOyjxdSE}{\emph{Limiting and
+Stationary Distributions, Birth Death Processes}} (IIT Delhi/NPTEL).
+For practice, apply the stationary probability recursion to the
+linear immigration--birth--death process in the notes. Then ask how
+the interpretation changes when immigration is removed and zero
+becomes absorbing.
+
+\item \textbf{Exact stochastic simulation.}
+Watch \href{https://www.youtube.com/watch?v=EXBO08-78IU}{\emph{Stochastic
+Modeling}} (MIT OpenCourseWare, \emph{Systems Biology}). The lecture
+connects the master equation to the Gillespie algorithm. For any event
+table in the notes, identify the sum of all event rates, which
+determines the exponential waiting time, and the individual rate
+fractions, which determine which event occurs. The course notes then
+develop the First Reaction Method and the Gibson--Bruck Next Reaction
+Method for models with many event channels.
+\href{https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/stochastic-modeling/}{MIT course page and transcript.}
+\end{enumerate}
+
+\subsection*{Further viewing}
+
+\begin{itemize}
+\item \textbf{Poisson processes and Markov chains in shorter segments.}
+The \href{https://tsoo-math.github.io/ucl2/YT.html}{UCL STAT0009 video
+index} links to five YouTube segments on Poisson processes and five
+on continuous-time Markov chains, with slides for each block.
+
+\item \textbf{Extinction and quasi-stationarity.}
+Denis Villemonais's
+\href{https://www.youtube.com/watch?v=U5V9IkwAZ9k}{\emph{Quasi-stationary
+distributions and applications}} is an optional advanced seminar.
+Read the extinction example in the notes first. Keep track of the
+difference between the survival probability, the distribution of
+population size conditional on survival, and the mean time to extinction.
+
+\item \textbf{Piecewise-deterministic Markov processes.}
+For the population-dynamics applications, see
+\href{https://www.carmin.tv/en/video/stochastic-modeling-for-population-dynamics-simulation-and-inference-part-1}{\emph{Stochastic
+modeling for population dynamics: simulation and inference}, Part~1}
+(CARMIN, outside YouTube). Focus on how deterministic motion between
+events can be combined with random jumps. This video is relevant to read and understand the 7th selected reading. 
+\end{itemize}
+
+% When the public URLs are available, add the course's own videos on
+% the Poisson master equation and generating function, Kendall's
+% immigration--birth--death model, and Alonso--McKane mainland--island dynamics.
